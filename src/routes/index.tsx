@@ -4,26 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AvantApres } from "@/components/site/AvantApres";
 import { FormulaireSoumission } from "@/components/site/FormulaireSoumission";
 import heroImg from "@/assets/projets/patio-accueil.jpg";
-import pignonAvant from "@/assets/projets/pignon-avant.jpg";
-import pignonApres from "@/assets/projets/pignon-apres.jpg";
-import facadeBleueAvant from "@/assets/projets/facade-bleue-avant.jpg";
-import facadeBleueApres from "@/assets/projets/facade-bleue-apres.jpg";
-import pignonPierreAvant from "@/assets/projets/pignon-pierre-avant.jpg";
-import pignonPierreApres from "@/assets/projets/pignon-pierre-apres.jpg";
-import stAntoineAvant from "@/assets/projets/st-antoine-avant.jpg";
-import stAntoineApres from "@/assets/projets/st-antoine-apres.jpg";
-import stNicolasAvant from "@/assets/projets/st-nicolas-avant.jpg";
-import stNicolasApres from "@/assets/projets/st-nicolas-apres.jpg";
-import revetementAvant from "@/assets/projets/revetement-avant.jpg";
-import revetementApres from "@/assets/projets/revetement-apres.jpg";
 import pressureWashing from "@/assets/projets/lavage-pression.jpg";
 import patioApres from "@/assets/projets/patio-apres.jpg";
-import postPignon from "@/assets/facebook/post-pignon.jpg";
-import postRevetement from "@/assets/facebook/post-revetement.jpg";
-import postPatio from "@/assets/facebook/post-patio.jpg";
 import fbCover from "@/assets/facebook/couverture.jpg";
 import logoMark from "@/assets/logo-mark.png";
 import logoFull from "@/assets/logo-officiel.jpg";
+import { AVANT_APRES, PUBLICATIONS } from "@/content/realisations";
 
 const FACEBOOK_URL = "https://www.facebook.com/peinturegt";
 const PHONE = "418 906-6360";
@@ -60,73 +46,6 @@ const STEPS = [
   {
     title: "Nettoyage du chantier",
     text: "On repart avec tout le matériel et on vous laisse un chantier impeccable.",
-  },
-];
-
-const BEFORE_AFTER = [
-  {
-    before: pignonAvant,
-    after: pignonApres,
-    title: "Pignon écaillé",
-    tag: "Décapage, sablage, 2 couches",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    before: facadeBleueAvant,
-    after: facadeBleueApres,
-    title: "Façade — revêtement",
-    tag: "Revêtement extérieur repeint",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    before: pignonPierreAvant,
-    after: pignonPierreApres,
-    title: "Pignon au-dessus de la pierre",
-    tag: "Revêtement qui écaillait",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    before: stAntoineAvant,
-    after: stAntoineApres,
-    title: "Revêtement de bois",
-    tag: "Saint-Antoine",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    before: stNicolasAvant,
-    after: stNicolasApres,
-    title: "Terrasse de bois",
-    tag: "Saint-Nicolas",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    before: revetementAvant,
-    after: revetementApres,
-    title: "Revêtement qui pèle",
-    tag: "Apprêt + 2 couches",
-    aspect: "aspect-[3/4]",
-  },
-];
-
-// Publications réelles de la page Facebook (mises en ligne le 11 août 2026)
-const FB_POSTS = [
-  {
-    img: postPignon,
-    aspect: "aspect-[4/3]",
-    alt: "Avant/après d'un pignon écaillé repeint, publié sur Facebook",
-    text: "Même mur. Même évent. Deux photos prises le même jour. Le revêtement n'avait pas besoin d'être remplacé — il avait besoin d'être décapé, sablé, apprêté et repeint comme il faut.",
-  },
-  {
-    img: postRevetement,
-    aspect: "aspect-[4/5]",
-    alt: "Avant/après d'un revêtement qui pèle autour d'une fenêtre, publié sur Facebook",
-    text: "Ce revêtement-là, la moitié des gens l'auraient fait remplacer. Décapage, sablage, apprêt, deux couches. Même bois, même maison — une fraction du prix du neuf.",
-  },
-  {
-    img: postPatio,
-    aspect: "aspect-[4/5]",
-    alt: "Avant/après d'un patio lavé sous pression puis repeint, publié sur Facebook",
-    text: "Un patio gris, ce n'est pas juste laid. C'est du bois qui commence à boire l'eau. Lavage sous pression, sablage, deux couches. Deux jours, et il est reparti pour des années.",
   },
 ];
 
@@ -395,9 +314,9 @@ function Index() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {BEFORE_AFTER.map((project, i) => (
-            <Reveal key={project.title} delay={i * 100}>
+        <div className="mt-12 gap-6 sm:columns-2 lg:columns-3">
+          {AVANT_APRES.map((project, i) => (
+            <Reveal key={project.after} delay={i * 100} className="mb-6 break-inside-avoid">
               <AvantApres {...project} />
             </Reveal>
           ))}
@@ -457,10 +376,10 @@ function Index() {
           </div>
 
           <div className="mt-12 grid items-start gap-6 md:grid-cols-3">
-            {FB_POSTS.map((post, i) => (
+            {PUBLICATIONS.map((post, i) => (
               <Reveal key={post.img} delay={i * 80}>
                 <a
-                  href={FACEBOOK_URL}
+                  href={post.href}
                   target="_blank"
                   rel="noreferrer"
                   className="group flex flex-col overflow-hidden rounded-2xl bg-paper text-navy outline-1 -outline-offset-1 outline-foreground/15"
