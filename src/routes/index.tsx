@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import heroImg from "@/assets/hero-interior.jpg";
+import { AvantApres } from "@/components/site/AvantApres";
+import { FormulaireSoumission } from "@/components/site/FormulaireSoumission";
+import heroImg from "@/assets/projets/patio-accueil.jpg";
 import pignonAvant from "@/assets/projets/pignon-avant.jpg";
 import pignonApres from "@/assets/projets/pignon-apres.jpg";
 import facadeBleueAvant from "@/assets/projets/facade-bleue-avant.jpg";
@@ -15,11 +17,11 @@ import stNicolasApres from "@/assets/projets/st-nicolas-apres.jpg";
 import revetementAvant from "@/assets/projets/revetement-avant.jpg";
 import revetementApres from "@/assets/projets/revetement-apres.jpg";
 import pressureWashing from "@/assets/projets/lavage-pression.jpg";
+import patioApres from "@/assets/projets/patio-apres.jpg";
 import postPignon from "@/assets/facebook/post-pignon.jpg";
 import postRevetement from "@/assets/facebook/post-revetement.jpg";
 import postPatio from "@/assets/facebook/post-patio.jpg";
 import fbCover from "@/assets/facebook/couverture.jpg";
-import toolsImg from "@/assets/tools.jpg";
 import logoMark from "@/assets/logo-mark.png";
 import logoFull from "@/assets/logo-officiel.jpg";
 
@@ -205,64 +207,7 @@ function TapeStrip() {
   return <div className="h-1.5 w-full bg-tape/80" aria-hidden />;
 }
 
-function BeforeAfterCard({
-  before,
-  after,
-  title,
-  tag,
-  aspect,
-  delay,
-}: {
-  before: string;
-  after: string;
-  title: string;
-  tag: string;
-  aspect: string;
-  delay: number;
-}) {
-  const [active, setActive] = useState(false);
-
-  return (
-    <Reveal delay={delay}>
-      <button
-        type="button"
-        onClick={() => setActive((a) => !a)}
-        aria-pressed={active}
-        className="group relative block w-full cursor-pointer overflow-hidden rounded-2xl text-left outline-1 -outline-offset-1 outline-border"
-      >
-        <div className={`relative ${aspect} overflow-hidden`}>
-          <img
-            src={before}
-            alt={`${title} — avant la peinture`}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <img
-            src={after}
-            alt={`${title} — après la peinture`}
-            loading="lazy"
-            data-active={active}
-            className="absolute inset-0 h-full w-full object-cover transition-[clip-path] duration-700 ease-out [clip-path:inset(0_100%_0_0)] group-hover:[clip-path:inset(0_0_0_0)] data-[active=true]:[clip-path:inset(0_0_0_0)]"
-          />
-          <span className="absolute left-3 top-3 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-foreground/70 backdrop-blur">
-            Avant
-          </span>
-          <span className="absolute right-3 top-3 rounded-full bg-tape px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-primary-foreground opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-data-[active]:opacity-0">
-            Après
-          </span>
-        </div>
-        <div className="flex items-baseline justify-between gap-3 bg-card px-4 py-3">
-          <p className="font-display text-base font-medium text-foreground">{title}</p>
-          <p className="text-xs text-muted-foreground">{tag}</p>
-        </div>
-      </button>
-    </Reveal>
-  );
-}
-
 function Index() {
-  const [sent, setSent] = useState(false);
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
       {/* ===== En-tête ===== */}
@@ -322,10 +267,10 @@ function Index() {
       <section className="relative">
         <img
           src={heroImg}
-          alt="Peintre roulant une peinture vert sauge sur un mur dans une salle de séjour"
-          width={1920}
-          height={1088}
-          className="h-[78vh] min-h-[560px] w-full object-cover"
+          alt="Patio de bois et garde-corps fraîchement repeints par Peinture GT"
+          width={2000}
+          height={1125}
+          className="h-[78vh] min-h-[560px] w-full object-cover object-[40%_60%]"
         />
         <div
           className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/30 to-background"
@@ -415,16 +360,16 @@ function Index() {
           <Reveal delay={160}>
             <figure className="group overflow-hidden rounded-2xl outline-1 -outline-offset-1 outline-border">
               <img
-                src={toolsImg}
-                alt="Matériel de peinture fourni : rouleau, pinceau, bac et bloc de ponçage"
+                src={patioApres}
+                alt="Le même patio de bois une fois repeint en gris pâle, garde-corps compris"
                 loading="lazy"
-                width={1408}
-                height={1008}
+                width={1400}
+                height={1050}
                 className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <figcaption className="bg-card px-4 py-3 text-sm text-muted-foreground">
-                <span className="font-medium text-foreground">Tout le matériel fourni</span> —
-                peinture, rouleaux, bâches, ruban.
+                <span className="font-medium text-foreground">Le même patio, repeint</span> — tout
+                le matériel fourni, chantier nettoyé.
               </figcaption>
             </figure>
           </Reveal>
@@ -441,13 +386,20 @@ function Index() {
             Avant / après, sans tricher.
           </h2>
           <p className="mt-4 max-w-[56ch] text-pretty text-muted-foreground">
-            Survolez une photo (ou touchez-la) pour voir le résultat après notre passage.
+            <span className="pointer-coarse:hidden">
+              Survolez une photo pour voir le résultat après notre passage.
+            </span>
+            <span className="hidden pointer-coarse:inline">
+              Glissez le curseur sur une photo pour comparer avant et après.
+            </span>
           </p>
         </Reveal>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {BEFORE_AFTER.map((project, i) => (
-            <BeforeAfterCard key={project.title} {...project} delay={i * 100} />
+            <Reveal key={project.title} delay={i * 100}>
+              <AvantApres {...project} />
+            </Reveal>
           ))}
         </div>
 
@@ -592,84 +544,7 @@ function Index() {
               </a>
             </div>
 
-            {sent ? (
-              <div className="glass flex flex-col items-center justify-center rounded-2xl p-10 text-center">
-                <span className="grid size-12 place-items-center rounded-full bg-tape text-xl font-bold text-primary-foreground">
-                  ✓
-                </span>
-                <h3 className="mt-5 font-display text-2xl font-semibold">Merci !</h3>
-                <p className="mt-2 max-w-[36ch] text-sm text-muted-foreground">
-                  Votre demande est partie. On vous répond dans les 24 h avec un prix clair et sans
-                  engagement.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSent(false)}
-                  className="mt-6 text-sm font-semibold text-tape hover:text-primary"
-                >
-                  Envoyer une autre demande
-                </button>
-              </div>
-            ) : (
-              <form
-                className="grid gap-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSent(true);
-                }}
-              >
-                <input
-                  type="text"
-                  name="nom"
-                  required
-                  placeholder="Votre nom"
-                  className="w-full rounded-xl border border-paper/35 bg-paper/8 px-4 py-3 text-sm text-foreground placeholder:text-paper/75 focus:border-tape focus:outline-none"
-                />
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <input
-                    type="email"
-                    name="courriel"
-                    required
-                    placeholder="Courriel"
-                    className="w-full rounded-xl border border-paper/35 bg-paper/8 px-4 py-3 text-sm text-foreground placeholder:text-paper/75 focus:border-tape focus:outline-none"
-                  />
-                  <input
-                    type="tel"
-                    name="telephone"
-                    placeholder="Téléphone (optionnel)"
-                    className="w-full rounded-xl border border-paper/35 bg-paper/8 px-4 py-3 text-sm text-foreground placeholder:text-paper/75 focus:border-tape focus:outline-none"
-                  />
-                </div>
-                <select
-                  name="type"
-                  required
-                  defaultValue=""
-                  className="w-full rounded-xl border border-paper/35 bg-paper/8 px-4 py-3 text-sm text-foreground focus:border-tape focus:outline-none"
-                >
-                  <option value="" disabled>
-                    Type de projet
-                  </option>
-                  <option className="bg-background">Intérieur</option>
-                  <option className="bg-background">Extérieur</option>
-                  <option className="bg-background">Intérieur et extérieur</option>
-                  <option className="bg-background">Patio / galerie</option>
-                  <option className="bg-background">Autre</option>
-                </select>
-                <textarea
-                  name="message"
-                  rows={4}
-                  required
-                  placeholder="Décrivez votre projet : revêtement, patio ou intérieur, ville, quand…"
-                  className="w-full rounded-xl border border-paper/35 bg-paper/8 px-4 py-3 text-sm text-foreground placeholder:text-paper/75 focus:border-tape focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="justify-self-start rounded-full bg-primary px-7 py-3 text-sm font-bold uppercase tracking-wide text-primary-foreground transition-transform hover:-translate-y-0.5"
-                >
-                  Envoyer ma demande
-                </button>
-              </form>
-            )}
+            <FormulaireSoumission telephone={PHONE} lienTelephone={PHONE_HREF} />
           </div>
         </Reveal>
       </section>
