@@ -1,0 +1,87 @@
+{
+  "avantApres": [
+    {
+      "cle": "pignon",
+      "avant": "projets/pignon-avant.jpg",
+      "apres": "projets/pignon-apres.jpg",
+      "titre": "Pignon écaillé",
+      "detail": "Décapage, sablage, 2 couches",
+      "format": "4/3",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "st-antoine",
+      "avant": "projets/st-antoine-avant.jpg",
+      "apres": "projets/st-antoine-apres.jpg",
+      "titre": "Revêtement de bois",
+      "detail": "Saint-Antoine",
+      "format": "3/4",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "facade-bleue",
+      "avant": "projets/facade-bleue-avant.jpg",
+      "apres": "projets/facade-bleue-apres.jpg",
+      "titre": "Façade — revêtement",
+      "detail": "Revêtement extérieur repeint",
+      "format": "4/3",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "st-nicolas",
+      "avant": "projets/st-nicolas-avant.jpg",
+      "apres": "projets/st-nicolas-apres.jpg",
+      "titre": "Terrasse de bois",
+      "detail": "Saint-Nicolas",
+      "format": "3/4",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "pignon-pierre",
+      "avant": "projets/pignon-pierre-avant.jpg",
+      "apres": "projets/pignon-pierre-apres.jpg",
+      "titre": "Pignon au-dessus de la pierre",
+      "detail": "Revêtement qui écaillait",
+      "format": "4/3",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "revetement",
+      "avant": "projets/revetement-avant.jpg",
+      "apres": "projets/revetement-apres.jpg",
+      "titre": "Revêtement qui pèle",
+      "detail": "Apprêt + 2 couches",
+      "format": "3/4",
+      "ajoute": "2026-10-08"
+    }
+  ],
+  "publications": [
+    {
+      "cle": "post-pignon",
+      "image": "facebook/post-pignon.jpg",
+      "format": "4/3",
+      "alt": "Avant/après d'un pignon écaillé repeint, publié sur Facebook",
+      "texte": "Même mur. Même évent. Deux photos prises le même jour. Le revêtement n'avait pas besoin d'être remplacé — il avait besoin d'être décapé, sablé, apprêté et repeint comme il faut.",
+      "lien": "https://www.facebook.com/peinturegt",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "post-revetement",
+      "image": "facebook/post-revetement.jpg",
+      "format": "4/5",
+      "alt": "Avant/après d'un revêtement qui pèle autour d'une fenêtre, publié sur Facebook",
+      "texte": "Ce revêtement-là, la moitié des gens l'auraient fait remplacer. Décapage, sablage, apprêt, deux couches. Même bois, même maison — une fraction du prix du neuf.",
+      "lien": "https://www.facebook.com/peinturegt",
+      "ajoute": "2026-10-08"
+    },
+    {
+      "cle": "post-patio",
+      "image": "facebook/post-patio.jpg",
+      "format": "4/5",
+      "alt": "Avant/après d'un patio lavé sous pression puis repeint, publié sur Facebook",
+      "texte": "Un patio gris, ce n'est pas juste laid. C'est du bois qui commence à boire l'eau. Lavage sous pression, sablage, deux couches. Deux jours, et il est reparti pour des années.",
+      "lien": "https://www.facebook.com/peinturegt",
+      "ajoute": "2026-10-08"
+    }
+  ]
+}
